@@ -6,21 +6,25 @@
  * Privacy is identical everywhere: the relay only ever sees the 6-digit code
  * + WebRTC SDP/ICE. File data travels only over the P2P data channel.
  *
- * Transport selection:
- *   - Production (Vercel)  -> PartyKit via PartySocket
- *       (set NEXT_PUBLIC_PARTYKIT_HOST, e.g. "filebeam.your-name.partykit.dev")
- *   - Dev (this sandbox)   -> socket.io in-process server on :3003
- *       (sandbox gateway requires ?XTransformPort; PartySocket can't use it)
+ * Transport selection (production only — dev always uses the in-process server):
+ *   1. NEXT_PUBLIC_SIGNALING_URL set  -> socket.io to that URL (Render/Railway/Fly)
+ *   2. NEXT_PUBLIC_PARTYKIT_HOST set  -> PartyKit (PartySocket)
+ *   3. neither                         -> in-process socket.io on :3003 (dev only)
  */
 
 import { io, type Socket } from "socket.io-client";
 import type { Role } from "./types";
 
-const SIGNALING_PORT = 3003;
+const DEV_SIGNALING_PORT = 3003;
 
+const SIGNALING_URL = process.env.NEXT_PUBLIC_SIGNALING_URL || "";
 const PARTYKIT_HOST = process.env.NEXT_PUBLIC_PARTYKIT_HOST || "";
-const IS_PRODUCTION =
-  process.env.NODE_ENV === "production" && PARTYKIT_HOST.length > 0;
+const IS_PROD = process.env.NODE_ENV === "production";
+
+// Which production transport to use (dev ignores these and goes in-process).
+const USE_PARTYKIT = IS_PROD && !SIGNALING_URL && PARTYKIT_HOST.length > 0;
+const USE_REMOTE_SOCKETIO = IS_PROD && SIGNALING_URL.length > 0;
+// else: dev in-process socket.io
 
 export interface SignalingHandlers {
   onPeerReady?: (peerRole: Role) => void;
@@ -31,37 +35,38 @@ export interface SignalingHandlers {
 }
 
 /**
- * Signaling client. In production it connects to PartyKit; in dev it uses the
- * in-process socket.io server. The public surface is identical.
+ * Signaling client. Public surface is identical across transports.
  *
- * Note on flow: PartySocket needs the room (6-digit code) at construction, so
- * in production the connection is created lazily inside join() (connect() is a
- * no-op). In dev, connect() opens the socket.io socket and join() emits.
+ * Note: PartySocket needs the room (6-digit code) at construction, so in the
+ * PartyKit path the connection is created lazily inside join() (connect() is a
+ * no-op). The socket.io paths (remote + dev) open the socket in connect().
  */
 export class SignalingClient {
   private handlers: SignalingHandlers;
   private code: string | null = null;
   private role: Role | null = null;
 
-  // socket.io (dev)
-  private socket: Socket | null = null;
-  // PartySocket (production)
-  private party: WebSocket | null = null;
+  private socket: Socket | null = null; // socket.io (dev + remote)
+  private party: WebSocket | null = null; // PartySocket (production)
 
   constructor(handlers: SignalingHandlers) {
     this.handlers = handlers;
   }
 
   connect() {
-    // In production the PartySocket is created in join() (it needs the room).
-    if (IS_PRODUCTION) return;
+    // PartyKit creates its socket lazily in join() (it needs the room code).
+    if (USE_PARTYKIT) return;
     this.connectSocketIo();
   }
 
-  // ---- socket.io (dev) ----
+  // ---- socket.io (dev in-process OR remote Render/Railway URL) ----
   private connectSocketIo() {
     if (this.socket) return;
-    const socket = io(`/?XTransformPort=${SIGNALING_PORT}`, {
+    const url = USE_REMOTE_SOCKETIO ? SIGNALING_URL : `/?XTransformPort=${DEV_SIGNALING_PORT}`;
+    const path = USE_REMOTE_SOCKETIO ? "/socket.io/" : "/";
+
+    const socket = io(url, {
+      path,
       transports: ["websocket", "polling"],
       forceNew: true,
       reconnection: true,
@@ -88,11 +93,11 @@ export class SignalingClient {
     this.code = code;
     this.role = role;
 
-    if (IS_PRODUCTION) {
+    if (USE_PARTYKIT) {
       return this.joinPartyKit(code, role);
     }
 
-    // socket.io path
+    // socket.io path (dev in-process OR remote URL).
     if (!this.socket) return false;
     return new Promise<boolean>((resolve) => {
       if (!this.socket) return resolve(false);
@@ -105,9 +110,9 @@ export class SignalingClient {
     });
   }
 
-  // ---- PartyKit (production) ----
+  // ---- PartyKit (production, alternative) ----
   private async joinPartyKit(code: string, role: Role): Promise<boolean> {
-    if (this.party) return false; // already connected
+    if (this.party) return false;
     const { default: PartySocket } = await import("partysocket");
 
     const socket = new PartySocket({
@@ -141,10 +146,8 @@ export class SignalingClient {
       }
     });
 
-    // Send join. PartySocket buffers until open.
     socket.send(JSON.stringify({ type: "join", code, role }));
 
-    // Wait for the server's "joined" ack (or "room-full").
     return new Promise<boolean>((resolve) => {
       const onAck = (e: MessageEvent) => {
         if (typeof e.data !== "string") return;
