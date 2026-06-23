@@ -106,3 +106,18 @@ Work Log:
 
 Stage Summary:
 - Top-right no longer says "Settings" (icon-only gear -> dropdown). UI polished. Performance optimized (memoized components, code-split QR scanner). GitHub-production-ready (MIT license, CI workflow, proper package metadata, no standalone output, build = next build). Full flow browser-verified with zero errors.
+
+---
+Task ID: 11
+Agent: main
+Task: Rework settings dropdown (single light/dark toggle, no System, add Terms of Service), pill-style Donate button, remove footer GitHub + dropdown Donate.
+
+Work Log:
+- settings-menu.tsx: replaced 3-button theme radio (Light/Dark/System) with ONE toggle item ("Dark mode" + moon icon, check when active). Clicking toggles light<->dark via resolvedTheme. Removed Donate item. Added Legal section (label) with Privacy Policy + Terms of Service items. Kept GitHub.
+- legal-dialog.tsx (new): Dialog rendering Privacy Policy or Terms of Service content (ScrollArea, max-h-60vh). Privacy: files never touch server / no accounts+storage / DTLS encryption / no analytics / localStorage only. Terms: acceptance / as-is / use at own risk / acceptable use / limitation of liability / changes.
+- donate-button.tsx: now a pill/bubble — rounded-full border border-rose-500/25 bg-rose-500/10 text-rose-600, heart + "Donate", consistent on all sizes.
+- footer.tsx: removed GitHub icon link; just "V1 · Jeffrey Hamilton".
+- Agent Browser verified (390x844): gear dropdown = Dark mode (toggle, check confirmed via DOM) + Privacy Policy + Terms of Service + GitHub. Toggle light->dark works. Terms dialog opens with full body text. Privacy dialog opens. Footer = "V1 · Jeffrey Hamilton", no github link. Donate = pill bubble. Zero console errors. Lint clean.
+
+Stage Summary:
+- Top-right: pill Donate + icon gear. Gear dropdown: single Dark-mode toggle, Legal (Privacy Policy + Terms of Service), GitHub. Footer: no GitHub. All browser-verified.
