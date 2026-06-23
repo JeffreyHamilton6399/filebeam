@@ -82,21 +82,34 @@ other with the code.
 
 ## Deploy
 
-### Frontend → Vercel
+FileBeam needs two pieces in production: the **frontend** (Vercel) and the
+**signaling relay** (PartyKit). Files always travel peer-to-peer — the relay
+only carries the 6-digit code + WebRTC handshake.
 
-Connect the GitHub repo to Vercel. No environment variables required.
-Build command: `next build` (auto-detected by Vercel).
+### 1. Signaling → PartyKit (do this first)
 
-### Signaling → PartyKit
+The PartyKit server lives in `partykit/server.ts`. Deploy it:
 
 ```bash
-bun add partykit partysocket
-npx partykit deploy
+bun add -g partykit        # or: npx partykit
+npx partykit deploy        # follow the login + deploy prompts
 ```
 
-Then point the client at PartyKit by swapping the adapter in
-`src/lib/filebeam/signaling.ts` for a `partysocket`-based client
-(`new PartySocket({ host, room: code, ... })`).
+Note the host it prints, e.g. `filebeam.your-name.partykit.dev`.
+
+### 2. Frontend → Vercel
+
+1. Push this repo to GitHub.
+2. In Vercel, **New Project → Import** the repo. Vercel auto-detects Next.js
+   (build = `next build`, no extra config).
+3. **Settings → Environment Variables** — add:
+   - `NEXT_PUBLIC_PARTYKIT_HOST` = `filebeam.your-name.partykit.dev`
+4. Deploy.
+
+That's it. Open the Vercel URL on two devices to beam files.
+
+> **Local dev** needs none of this — `bun run dev` starts an in-process
+> signaling server automatically (via `src/instrumentation.ts`).
 
 ---
 
