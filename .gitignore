@@ -51,4 +51,11 @@ prompt
 
 server.log
 # Skills directory
-/skills/
+/skills/.env
+
+# FileBeam local artifacts
+/db/
+/.zscripts/
+/upload/
+worklog.md
+signaling.log

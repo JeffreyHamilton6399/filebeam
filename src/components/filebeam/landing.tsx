@@ -32,8 +32,7 @@ export function Landing({
         </Button>
         <Button
           onClick={onReceive}
-          variant="outline"
-          className="h-20 flex-col gap-1.5"
+          className="h-20 flex-col gap-1.5 border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 shadow-xs hover:bg-emerald-500/15 dark:text-emerald-400"
         >
           <Download className="size-5" />
           <span className="text-base font-medium">Receive files</span>
