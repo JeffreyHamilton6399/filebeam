@@ -8,7 +8,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -16,14 +15,13 @@ import { LegalDialog, type LegalKind } from "./legal-dialog";
 
 const GITHUB_URL = "https://github.com/JeffreyHamilton6399/filebeam";
 
-export function SettingsMenu() {
+export const SettingsMenu = React.memo(function SettingsMenu() {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = React.useState(false);
   const [legal, setLegal] = React.useState<LegalKind>(null);
   React.useEffect(() => setMounted(true), []);
 
   const isDark = mounted && resolvedTheme === "dark";
-  const toggleTheme = () => setTheme(isDark ? "light" : "dark");
 
   return (
     <>
@@ -38,10 +36,9 @@ export function SettingsMenu() {
             <Settings className="size-4" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-48">
-          {/* Single toggle: switches between light and dark. */}
+        <DropdownMenuContent align="end" className="w-44">
           <DropdownMenuItem
-            onClick={toggleTheme}
+            onClick={() => setTheme(isDark ? "light" : "dark")}
             className="cursor-pointer"
           >
             <Moon className="size-3.5" />
@@ -52,9 +49,7 @@ export function SettingsMenu() {
           </DropdownMenuItem>
 
           <DropdownMenuSeparator />
-          <DropdownMenuLabel className="text-xs text-muted-foreground">
-            Legal
-          </DropdownMenuLabel>
+
           <DropdownMenuItem
             onSelect={(e) => {
               e.preventDefault();
@@ -63,7 +58,7 @@ export function SettingsMenu() {
             className="cursor-pointer"
           >
             <Shield className="size-3.5" />
-            Privacy Policy
+            Privacy
           </DropdownMenuItem>
           <DropdownMenuItem
             onSelect={(e) => {
@@ -73,10 +68,11 @@ export function SettingsMenu() {
             className="cursor-pointer"
           >
             <FileText className="size-3.5" />
-            Terms of Service
+            Terms
           </DropdownMenuItem>
 
           <DropdownMenuSeparator />
+
           <DropdownMenuItem asChild>
             <a
               href={GITHUB_URL}
@@ -94,4 +90,4 @@ export function SettingsMenu() {
       <LegalDialog kind={legal} onClose={() => setLegal(null)} />
     </>
   );
-}
+});

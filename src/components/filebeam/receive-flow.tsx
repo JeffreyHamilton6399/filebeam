@@ -37,10 +37,10 @@ export function ReceiveFlow({ initialCode }: { initialCode?: string }) {
   if (state.phase === "enter") {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-6 px-4 py-6">
-        <div className="flex flex-col items-center gap-1.5 text-center">
+        <div className="flex flex-col items-center gap-2 text-center">
           <h2 className="text-lg font-medium">Enter the code</h2>
           <p className="text-sm text-muted-foreground">
-            Type the 6-digit code from the sending device.
+            From the sending device.
           </p>
         </div>
         <div className="w-full max-w-sm">
@@ -71,9 +71,9 @@ export function ReceiveFlow({ initialCode }: { initialCode?: string }) {
       <div className="flex h-full w-full flex-col items-center justify-center gap-4 px-4 py-6">
         <Loader2 className="size-6 animate-spin text-emerald-500" />
         <div className="text-center">
-          <h2 className="text-lg font-medium">Connecting to sender…</h2>
+          <h2 className="text-lg font-medium">Connecting…</h2>
           <p className="text-sm text-muted-foreground">
-            Code {state.code} · establishing a direct connection.
+            Code {state.code}
           </p>
         </div>
         <Button variant="ghost" onClick={cancel} className="text-muted-foreground">
@@ -88,7 +88,7 @@ export function ReceiveFlow({ initialCode }: { initialCode?: string }) {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-4 px-4 py-6">
         <div className="flex w-full max-w-md flex-col gap-3">
-          <div className="flex flex-col items-center gap-1.5 text-center">
+          <div className="flex flex-col items-center gap-2 text-center">
             <h2 className="text-lg font-medium">Incoming files</h2>
             <p className="text-sm text-muted-foreground">
               {state.files.length} file{state.files.length !== 1 ? "s" : ""} ·{" "}
@@ -142,9 +142,9 @@ export function ReceiveFlow({ initialCode }: { initialCode?: string }) {
       <div className="flex h-full w-full flex-col items-center justify-center gap-4 px-4 py-6">
         <div className="flex flex-col items-center gap-2">
           <CheckCircle2 className="size-12 text-emerald-500" />
-          <h2 className="text-lg font-medium">All files received!</h2>
+          <h2 className="text-lg font-medium">All files received</h2>
           <p className="text-sm text-muted-foreground">
-            {received.length} file{received.length !== 1 ? "s" : ""} saved.
+            {received.length} file{received.length !== 1 ? "s" : ""} saved
           </p>
         </div>
         <div className="w-full max-w-md">
@@ -164,7 +164,7 @@ export function ReceiveFlow({ initialCode }: { initialCode?: string }) {
       <AlertTriangle className="size-10 text-rose-500" />
       <div className="text-center">
         <h2 className="text-lg font-medium">Couldn’t receive</h2>
-        <p className="mt-1 max-w-sm text-sm text-muted-foreground">
+        <p className="mt-1 max-w-xs text-sm text-muted-foreground">
           {state.error ?? "Something went wrong."}
         </p>
       </div>

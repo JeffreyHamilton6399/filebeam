@@ -11,35 +11,35 @@ export function Landing({
   onReceive: () => void;
 }) {
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-8 px-4 py-8">
-      <div className="flex flex-col items-center gap-3 text-center">
+    <div className="flex h-full w-full flex-col items-center justify-center gap-10 px-4 py-8">
+      <div className="flex flex-col items-center gap-2.5 text-center">
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
           Beam files between devices
         </h1>
-        <p className="max-w-md text-sm text-muted-foreground sm:text-base">
-          Open FileBeam on both devices, enter a 6-digit code, and files beam
-          directly — device to device.
+        <p className="max-w-sm text-sm text-muted-foreground">
+          Open on both devices, enter a 6-digit code — files go directly,
+          device to device.
         </p>
       </div>
 
-      <div className="grid w-full max-w-md grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid w-full max-w-md grid-cols-2 gap-3">
         <Button
           onClick={onSend}
-          className="h-20 flex-col gap-1.5 bg-emerald-500 text-white shadow-xs hover:bg-emerald-600"
+          className="h-24 flex-col gap-2 bg-emerald-500 text-white shadow-xs hover:bg-emerald-600"
         >
           <Upload className="size-5" />
-          <span className="text-base font-medium">Send files</span>
+          <span className="text-base font-medium">Send</span>
         </Button>
         <Button
           onClick={onReceive}
-          className="h-20 flex-col gap-1.5 border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 shadow-xs hover:bg-emerald-500/15 dark:text-emerald-400"
+          className="h-24 flex-col gap-2 border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 shadow-xs hover:bg-emerald-500/15 dark:text-emerald-400"
         >
           <Download className="size-5" />
-          <span className="text-base font-medium">Receive files</span>
+          <span className="text-base font-medium">Receive</span>
         </Button>
       </div>
 
-      <div className="flex flex-col items-center gap-2">
+      <div className="flex flex-col items-center gap-2.5">
         <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
           <span>No uploads</span>
           <span className="text-muted-foreground/40">·</span>
@@ -49,7 +49,7 @@ export function Landing({
         </div>
         <div className="flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-3 py-1 text-xs text-emerald-600 dark:text-emerald-400">
           <ShieldCheck className="size-3.5" />
-          Files transfer directly device-to-device — never via a server.
+          Files never touch a server
         </div>
       </div>
     </div>

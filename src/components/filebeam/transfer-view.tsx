@@ -36,10 +36,10 @@ export const TransferView = React.memo(function TransferView({
           />
         </div>
         <div className="flex items-center justify-between text-xs tabular-nums text-muted-foreground">
-          <span>{pct}%</span>
+          <span className="font-medium text-foreground">{pct}%</span>
           <span>
             {stats ? formatBytes(stats.bytesTransferred) : "0 B"}
-            {" / "}
+            <span className="text-muted-foreground/50"> / </span>
             {stats ? formatBytes(stats.totalBytes) : "0 B"}
           </span>
           <span>{stats ? formatSpeed(stats.speedBps) : "—"}</span>

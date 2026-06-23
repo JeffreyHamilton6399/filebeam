@@ -67,7 +67,7 @@ export const CodeDisplay = React.memo(function CodeDisplay({
       {qrText && <QrCode text={qrText} size={168} />}
 
       <p className="text-center text-sm text-muted-foreground">
-        Enter this code on another device, or scan the QR code.
+        Enter on another device, or scan the QR.
       </p>
     </div>
   );

@@ -76,9 +76,9 @@ export function SendFlow() {
           )}
         >
           <Upload className="size-6 text-muted-foreground" />
-          <div className="text-sm font-medium">Drop files to beam</div>
+          <div className="text-sm font-medium">Drop files here</div>
           <div className="text-xs text-muted-foreground">
-            or click to select — any type, any size
+            or click to select
           </div>
           <input
             ref={inputRef}
@@ -154,11 +154,11 @@ export function SendFlow() {
   if (state.phase === "waiting") {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-6 px-4 py-6">
-        <div className="flex flex-col items-center gap-1.5">
+        <div className="flex flex-col items-center gap-2">
           <Loader2 className="size-5 animate-spin text-emerald-500" />
           <h2 className="text-lg font-medium">Waiting for receiver</h2>
           <p className="text-sm text-muted-foreground">
-            Enter the code on another device to start.
+            Enter this code on another device.
           </p>
         </div>
         <CodeDisplay code={state.code ?? ""} waiting />
@@ -176,7 +176,7 @@ export function SendFlow() {
         <div className="text-center">
           <h2 className="text-lg font-medium">Receiver connected</h2>
           <p className="text-sm text-muted-foreground">
-            Waiting for them to accept the transfer…
+            Waiting for acceptance…
           </p>
         </div>
         <Button variant="ghost" onClick={cancel} className="text-muted-foreground">
@@ -209,10 +209,9 @@ export function SendFlow() {
       <div className="flex h-full w-full flex-col items-center justify-center gap-4 px-4 py-6">
         <div className="flex flex-col items-center gap-2">
           <CheckCircle2 className="size-12 text-emerald-500" />
-          <h2 className="text-lg font-medium">Transfer complete!</h2>
+          <h2 className="text-lg font-medium">Transfer complete</h2>
           <p className="text-sm text-muted-foreground">
-            {state.files.length} file{state.files.length !== 1 ? "s" : ""} beamed
-            successfully.
+            {state.files.length} file{state.files.length !== 1 ? "s" : ""} sent
           </p>
         </div>
         <div className="w-full max-w-md">
@@ -232,7 +231,7 @@ export function SendFlow() {
       <AlertTriangle className="size-10 text-rose-500" />
       <div className="text-center">
         <h2 className="text-lg font-medium">Transfer failed</h2>
-        <p className="mt-1 max-w-sm text-sm text-muted-foreground">
+        <p className="mt-1 max-w-xs text-sm text-muted-foreground">
           {state.error ?? "Something went wrong."}
         </p>
       </div>
