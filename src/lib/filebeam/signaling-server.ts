@@ -1,13 +1,14 @@
 /**
  * FileBeam — in-process signaling server (used in dev via instrumentation.ts).
  *
- * Same protocol and privacy contract as mini-services/signaling/index.ts and
- * partykit/server.ts: relays ONLY the 6-digit code + WebRTC SDP/ICE between two
- * peers. Never sees file data, names, or sizes.
+ * Same protocol and privacy contract as mini-services/signaling/server.mjs:
+ * relays ONLY the 6-digit code + WebRTC SDP/ICE between two peers. Never sees
+ * file data, names, or sizes.
  *
  * Runs inside the Next.js dev process so it stays alive for the lifetime of
- * the dev server (the sandbox reaps standalone background processes between
- * commands). In production, use the standalone mini-service or PartyKit.
+ * the dev server. In production, deploy the standalone server in
+ * mini-services/signaling/ (Render/Railway/Fly) and point the client at it
+ * via NEXT_PUBLIC_SIGNALING_URL.
  */
 
 import { createServer, type Server as HttpServer } from "http";

@@ -44,18 +44,15 @@ Device A (Sender)  ◄──── WebRTC P2P data channel ────►  Devi
 - **Next.js 16** (App Router) + **TypeScript**
 - **Tailwind CSS 4** + **shadcn/ui** (New York)
 - **WebRTC** (`RTCPeerConnection` + data channel) for peer-to-peer transfer
-- **socket.io** signaling (local dev) / **PartyKit** (production)
+- **socket.io** signaling (in-process during dev; a standalone server in production)
 
 ### Signaling transport
 
-The spec specifies **PartyKit** for signaling. This repo includes a
-production-ready [`partykit/server.ts`](partykit/server.ts).
-
-For local development / sandbox preview, the app uses an equivalent **socket.io**
-signaling server that speaks the **same protocol** (started in-process via
-`src/instrumentation.ts` during `next dev`). **The privacy guarantee is
-identical** — both relays carry only the 6-digit code + WebRTC SDP/ICE, never
-file bytes.
+The signaling relay only carries the 6-digit code + WebRTC SDP/ICE between the
+two peers — never file bytes. In dev it runs in-process (via
+`src/instrumentation.ts`); in production you deploy the standalone server in
+`mini-services/signaling/` (Render/Railway/Fly free tier) and point the client
+at it via `NEXT_PUBLIC_SIGNALING_URL`.
 
 ---
 
@@ -82,31 +79,38 @@ other with the code.
 
 ## Deploy
 
-FileBeam needs two pieces in production: the **frontend** (Vercel) and the
-**signaling relay** (PartyKit). Files always travel peer-to-peer — the relay
-only carries the 6-digit code + WebRTC handshake.
+FileBeam needs two pieces in production: the **frontend** (Vercel) and a tiny
+**signaling relay** (Render/Railway/Fly free tier). Files always travel
+peer-to-peer — the relay only carries the 6-digit code + WebRTC handshake
+(a few KB, once), then its job is done.
 
-### 1. Signaling → PartyKit (do this first)
+### 1. Signaling server → Render (free, ~2 minutes)
 
-The PartyKit server lives in `partykit/server.ts`. Deploy it:
+The signaling server is a ~130-line socket.io app in `mini-services/signaling/`.
 
-```bash
-bun add -g partykit        # or: npx partykit
-npx partykit deploy        # follow the login + deploy prompts
-```
+1. Go to **[render.com](https://render.com)** → New → **Web Service**.
+2. Connect your GitHub account, but choose **"Public Git repository"** and paste:
+   `https://github.com/JeffreyHamilton6399/filebeam`
+3. Set:
+   - **Root Directory**: `mini-services/signaling`
+   - **Build Command**: `npm install`
+   - **Start Command**: `npm start`
+4. Render assigns a URL like `https://filebeam-signaling.onrender.com`.
+   **Copy it.**
 
-Note the host it prints, e.g. `filebeam.your-name.partykit.dev`.
+> The signaling server is stateless and free-tier-friendly. Render's free tier
+> sleeps after 15 min idle (a 1-second cold start on first connect) — fine for
+> signaling.
 
 ### 2. Frontend → Vercel
 
-1. Push this repo to GitHub.
-2. In Vercel, **New Project → Import** the repo. Vercel auto-detects Next.js
-   (build = `next build`, no extra config).
-3. **Settings → Environment Variables** — add:
-   - `NEXT_PUBLIC_PARTYKIT_HOST` = `filebeam.your-name.partykit.dev`
-4. Deploy.
+1. In Vercel, **New Project → Import** `JeffreyHamilton6399/filebeam`.
+   Vercel auto-detects Next.js (build = `next build`).
+2. **Settings → Environment Variables** — add:
+   - `NEXT_PUBLIC_SIGNALING_URL` = `https://filebeam-signaling.onrender.com`
+3. Deploy.
 
-That's it. Open the Vercel URL on two devices to beam files.
+Open the Vercel URL on two devices and beam files.
 
 > **Local dev** needs none of this — `bun run dev` starts an in-process
 > signaling server automatically (via `src/instrumentation.ts`).
