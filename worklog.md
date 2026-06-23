@@ -77,3 +77,32 @@ Work Log:
 
 Stage Summary:
 - FileBeam is COMPLETE and browser-verified. Full P2P golden path works: send -> 6-digit code + QR -> receive by code -> accept -> WebRTC transfer -> byte-for-byte files on receiver, "Transfer complete" on sender. Zero console errors, clean lint, sticky footer, dark mode, mobile-first 390px.
+
+---
+Task ID: 10
+Agent: main
+Task: Fix top-right (remove "Settings" text), polish UI, optimize performance, make GitHub-production-ready.
+
+Work Log:
+- Top-right fix: replaced SettingsDialog with SettingsMenu (icon-only gear button, no visible "Settings" text) -> DropdownMenu with: Theme radio (Light/Dark/System), GitHub, Donate, Privacy. Removed settings-dialog.tsx.
+- Header: icon-only gear; Donate is icon-only on mobile, icon+text on sm+. Footer: added GitHub icon link.
+- UI polish: mode-toggle refactored (ToggleButton subcomponent, aria-pressed); landing inlined Dot separators; code-display letter-spacing 0.25em (tighter); transfer-view added will-change-[width] for smoother bar animation.
+- Performance:
+  - React.memo on: Logo, BeamMark, FileTypeIcon, FileList (+ memoized FileRow so progress ticks only re-render changed rows, not the whole list), TransferView, QrCode, CodeDisplay.
+  - Dynamic import (next/dynamic, ssr:false) of QrScanner via LazyQrScanner -> @zxing/browser (~150KB) only loads when scanner opens.
+  - file-icon restructured to render elements directly (avoids dynamic component variable, satisfies react-hooks/static-components).
+  - useCallback on handleChange/submit in code-input.
+- GitHub production:
+  - next.config.ts: removed `output: "standalone"` (per spec "no output:standalone"); kept ignoreBuildErrors + allowedDevOrigins.
+  - package.json: renamed to "filebeam" v1.0.0, added description/license(MIT)/author/repository/homepage/bugs; build = "next build"; start = "next start"; removed prisma scripts (not used).
+  - LICENSE: MIT (Jeffrey Hamilton, 2026).
+  - .github/workflows/ci.yml: lint + build on push/PR (bun, frozen-lockfile, telemetry disabled).
+  - README: badges (MIT/Next.js 16/PRs), cleaner structure, Contributing + License sections.
+- Agent Browser re-verification (mobile 390x844):
+  - Landing top-right: icon-only gear (aria-label "Settings" for a11y, no visible text). Screenshot saved.
+  - Gear dropdown: Theme radio (System checked) + GitHub + Donate + Privacy. Selected Dark -> html class "dark". Works.
+  - Full P2P transfer: send -> code 434264 -> receiver fill -> "Incoming files" Accept -> receiver "All files received!" (2 Save links) + sender "Transfer complete!". Zero console errors. Memoization + dynamic import did not regress the flow.
+- Lint: clean (0 errors, 0 warnings). Dev log: clean. Services: :3000 + :3003 alive (pid 5073).
+
+Stage Summary:
+- Top-right no longer says "Settings" (icon-only gear -> dropdown). UI polished. Performance optimized (memoized components, code-split QR scanner). GitHub-production-ready (MIT license, CI workflow, proper package metadata, no standalone output, build = next build). Full flow browser-verified with zero errors.

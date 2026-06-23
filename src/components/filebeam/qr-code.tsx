@@ -6,9 +6,9 @@ import { cn } from "@/lib/utils";
 
 /**
  * Renders a QR code for the given text. White background, rounded border.
- * The QR is generated once and cached for the text.
+ * Memoized: the QR is regenerated only when `text` changes.
  */
-export function QrCode({
+export const QrCode = React.memo(function QrCode({
   text,
   size = 168,
   className,
@@ -40,10 +40,7 @@ export function QrCode({
 
   return (
     <div
-      className={cn(
-        "rounded-md border bg-white p-2 shadow-xs",
-        className,
-      )}
+      className={cn("rounded-md border bg-white p-2 shadow-xs", className)}
       style={{ width: size, height: size }}
     >
       {dataUrl ? (
@@ -60,4 +57,4 @@ export function QrCode({
       )}
     </div>
   );
-}
+});

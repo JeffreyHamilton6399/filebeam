@@ -2,6 +2,10 @@
 
 > Beam files between any two devices — peer-to-peer. No uploads, no sign-up, no size limits.
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-emerald.svg)](https://github.com/JeffreyHamilton6399/filebeam/pulls)
+
 Open FileBeam on two devices. One picks files and gets a 6-digit code (plus a QR
 code). The other enters the code (or scans the QR). Files stream **directly**
 between the devices over WebRTC. Your files never touch a server.
@@ -40,22 +44,18 @@ Device A (Sender)  ◄──── WebRTC P2P data channel ────►  Devi
 - **Next.js 16** (App Router) + **TypeScript**
 - **Tailwind CSS 4** + **shadcn/ui** (New York)
 - **WebRTC** (`RTCPeerConnection` + data channel) for peer-to-peer transfer
-- **socket.io** signaling mini-service (local dev) / **PartyKit** (production)
+- **socket.io** signaling (local dev) / **PartyKit** (production)
 
-### A note on the signaling transport
+### Signaling transport
 
-The master spec specifies **PartyKit** for signaling. This repo includes a
-production-ready [`partykit/server.ts`](partykit/server.ts) that implements the
-signaling protocol.
+The spec specifies **PartyKit** for signaling. This repo includes a
+production-ready [`partykit/server.ts`](partykit/server.ts).
 
-For local development / sandbox preview, the app uses an equivalent
-**socket.io** mini-service (`mini-services/signaling`) that speaks the **exact
-same protocol**. This is because the sandbox exposes a single port behind a
-gateway and PartySocket cannot route through it, whereas socket.io uses the
-sandbox's documented `?XTransformPort` pattern. **The privacy guarantee is
+For local development / sandbox preview, the app uses an equivalent **socket.io**
+signaling server that speaks the **same protocol** (started in-process via
+`src/instrumentation.ts` during `next dev`). **The privacy guarantee is
 identical** — both relays carry only the 6-digit code + WebRTC SDP/ICE, never
-file bytes. The signaling client lives behind a thin interface, so swapping to
-PartyKit for production is a one-file change.
+file bytes.
 
 ---
 
@@ -64,20 +64,15 @@ PartyKit for production is a one-file change.
 Requirements: [bun](https://bun.sh).
 
 ```bash
-# 1. Install deps
 bun install
-cd mini-services/signaling && bun install && cd ../..
-
-# 2. Start the signaling mini-service (port 3003)
-cd mini-services/signaling && bun run dev &
-cd ../..
-
-# 3. Start the frontend (port 3000)
 bun run dev
 ```
 
-Open the app via the preview panel. To test a transfer, open the app in two
-browser tabs (or two devices): send in one, receive in the other with the code.
+The signaling server starts automatically inside the Next.js dev process (via
+`src/instrumentation.ts`). No separate process needed.
+
+Open the app in two browser tabs (or two devices): send in one, receive in the
+other with the code.
 
 > For NAT traversal across networks the app uses public STUN servers. For
 > restrictive networks (symmetric NAT), add a TURN server to `ICE_SERVERS` in
@@ -90,6 +85,7 @@ browser tabs (or two devices): send in one, receive in the other with the code.
 ### Frontend → Vercel
 
 Connect the GitHub repo to Vercel. No environment variables required.
+Build command: `next build` (auto-detected by Vercel).
 
 ### Signaling → PartyKit
 
@@ -121,8 +117,11 @@ Then point the client at PartyKit by swapping the adapter in
 
 ---
 
-## Author
+## Contributing
 
-**Jeffrey Hamilton** — [GitHub](https://github.com/JeffreyHamilton6399)
+PRs welcome. Fork the repo, create a branch, and open a pull request against
+`main`. Run `bun run lint` before submitting.
 
-Donate: [buymeacoffee.com/jeffreyscof](https://buymeacoffee.com/jeffreyscof)
+## License
+
+[MIT](LICENSE) © Jeffrey Hamilton

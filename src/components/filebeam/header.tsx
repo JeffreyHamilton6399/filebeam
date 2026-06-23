@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Logo } from "./logo";
 import { DonateButton } from "./donate-button";
-import { SettingsDialog } from "./settings-dialog";
+import { SettingsMenu } from "./settings-menu";
 
 export function Header({ onHome }: { onHome?: () => void }) {
   return (
@@ -17,7 +17,7 @@ export function Header({ onHome }: { onHome?: () => void }) {
       </Button>
       <div className="flex items-center gap-0.5">
         <DonateButton />
-        <SettingsDialog />
+        <SettingsMenu />
       </div>
     </header>
   );

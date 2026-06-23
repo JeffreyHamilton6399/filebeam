@@ -32,14 +32,16 @@ export function CodeInput({
     [onSubmit],
   );
 
-  const handleChange = (val: string) => {
-    // Only keep digits, max 6.
-    const digits = val.replace(/\D/g, "").slice(0, 6);
-    setValue(digits);
-    if (digits.length === 6) {
-      submit(digits);
-    }
-  };
+  const handleChange = React.useCallback(
+    (val: string) => {
+      const digits = val.replace(/\D/g, "").slice(0, 6);
+      setValue(digits);
+      if (digits.length === 6) {
+        submit(digits);
+      }
+    },
+    [submit],
+  );
 
   return (
     <div className="flex w-full flex-col items-center gap-5">

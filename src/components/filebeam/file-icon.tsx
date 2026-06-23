@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import {
   File as FileIcon,
   FileImage,
@@ -25,7 +26,22 @@ function ext(name: string): string {
   return i >= 0 ? name.slice(i + 1).toLowerCase() : "";
 }
 
-export function FileTypeIcon({
+function renderIcon(name: string, type: string | undefined, cls: string) {
+  const e = ext(name);
+  if (IMAGE.includes(e) || type?.startsWith("image/"))
+    return <FileImage className={cls} />;
+  if (VIDEO.includes(e) || type?.startsWith("video/"))
+    return <FileVideo className={cls} />;
+  if (AUDIO.includes(e) || type?.startsWith("audio/"))
+    return <FileAudio className={cls} />;
+  if (ARCHIVE.includes(e)) return <FileArchive className={cls} />;
+  if (CODE.includes(e)) return <FileCode className={cls} />;
+  if (TEXT.includes(e)) return <FileText className={cls} />;
+  if (DOC.includes(e)) return <FileType className={cls} />;
+  return <FileIcon className={cls} />;
+}
+
+export const FileTypeIcon = React.memo(function FileTypeIcon({
   name,
   type,
   className,
@@ -34,14 +50,13 @@ export function FileTypeIcon({
   type?: string;
   className?: string;
 }) {
-  const e = ext(name);
-  let Icon = FileIcon;
-  if (IMAGE.includes(e) || type?.startsWith("image/")) Icon = FileImage;
-  else if (VIDEO.includes(e) || type?.startsWith("video/")) Icon = FileVideo;
-  else if (AUDIO.includes(e) || type?.startsWith("audio/")) Icon = FileAudio;
-  else if (ARCHIVE.includes(e)) Icon = FileArchive;
-  else if (CODE.includes(e)) Icon = FileCode;
-  else if (TEXT.includes(e)) Icon = FileText;
-  else if (DOC.includes(e)) Icon = FileType;
-  return <Icon className={cn("size-4 shrink-0 text-muted-foreground", className)} />;
-}
+  return (
+    <>
+      {renderIcon(
+        name,
+        type,
+        cn("size-4 shrink-0 text-muted-foreground", className),
+      )}
+    </>
+  );
+});

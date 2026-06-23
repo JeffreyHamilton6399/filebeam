@@ -2,15 +2,11 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import {
-  formatBytes,
-  formatSpeed,
-  formatEta,
-} from "@/lib/filebeam/format";
+import { formatBytes, formatSpeed, formatEta } from "@/lib/filebeam/format";
 import { FileList } from "./file-list";
 import type { TransferStats, FileTransferItem } from "@/lib/filebeam/types";
 
-export function TransferView({
+export const TransferView = React.memo(function TransferView({
   stats,
   files,
   connectedLabel = "Connected",
@@ -35,7 +31,7 @@ export function TransferView({
       <div className="space-y-2">
         <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
           <div
-            className="h-full rounded-full bg-emerald-500 transition-[width] duration-150"
+            className="h-full rounded-full bg-emerald-500 transition-[width] duration-150 will-change-[width]"
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -55,7 +51,11 @@ export function TransferView({
         </div>
       </div>
 
-      <FileList items={files} showProgress className="max-h-[40vh] overflow-y-auto pr-1" />
+      <FileList
+        items={files}
+        showProgress
+        className="max-h-[40vh] overflow-y-auto pr-1"
+      />
     </div>
   );
-}
+});

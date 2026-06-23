@@ -5,9 +5,13 @@ import { cn } from "@/lib/utils";
 
 /**
  * FileBeam logo mark — a flat lightning "beam" bolt.
- * Pure SVG, inherits currentColor for the wordmark; bolt is emerald.
+ * Pure SVG; bolt is emerald. Memoized (static).
  */
-export function BeamMark({ className }: { className?: string }) {
+export const BeamMark = React.memo(function BeamMark({
+  className,
+}: {
+  className?: string;
+}) {
   return (
     <svg
       viewBox="0 0 32 32"
@@ -18,15 +22,16 @@ export function BeamMark({ className }: { className?: string }) {
       xmlns="http://www.w3.org/2000/svg"
     >
       <rect width="32" height="32" rx="8" className="fill-emerald-500" />
-      <path
-        d="M18 4 9 18h5l-1 10 9-14h-5l1-10z"
-        className="fill-white"
-      />
+      <path d="M18 4 9 18h5l-1 10 9-14h-5l1-10z" className="fill-white" />
     </svg>
   );
-}
+});
 
-export function Logo({ className }: { className?: string }) {
+export const Logo = React.memo(function Logo({
+  className,
+}: {
+  className?: string;
+}) {
   return (
     <div className={cn("flex items-center gap-2", className)}>
       <BeamMark />
@@ -35,4 +40,4 @@ export function Logo({ className }: { className?: string }) {
       </span>
     </div>
   );
-}
+});

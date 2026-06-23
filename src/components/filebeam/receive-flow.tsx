@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 import { formatBytes } from "@/lib/filebeam/format";
 import { useReceiver, type ReceivedFile } from "@/hooks/use-receiver";
 import { CodeInput } from "./code-input";
-import { QrScanner } from "./qr-scanner";
+import { LazyQrScanner } from "./lazy-qr-scanner";
 import { FileList } from "./file-list";
 import { TransferView } from "./transfer-view";
 import { FileTypeIcon } from "./file-icon";
@@ -54,7 +54,7 @@ export function ReceiveFlow({ initialCode }: { initialCode?: string }) {
           <p className="text-sm text-rose-500">{state.error}</p>
         )}
         {scannerOpen && (
-          <QrScanner
+          <LazyQrScanner
             onCode={(code) => {
               setScannerOpen(false);
               enterCode(code);

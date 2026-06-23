@@ -1,9 +1,7 @@
 "use client";
 
-import * as React from "react";
 import { Upload, Download, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 export function Landing({
   onSend,
@@ -45,24 +43,16 @@ export function Landing({
       <div className="flex flex-col items-center gap-2">
         <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
           <span>No uploads</span>
-          <Dot />
+          <span className="text-muted-foreground/40">·</span>
           <span>No sign-up</span>
-          <Dot />
+          <span className="text-muted-foreground/40">·</span>
           <span>No size limit</span>
         </div>
-        <div
-          className={cn(
-            "flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-3 py-1 text-xs text-emerald-600 dark:text-emerald-400",
-          )}
-        >
+        <div className="flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-3 py-1 text-xs text-emerald-600 dark:text-emerald-400">
           <ShieldCheck className="size-3.5" />
           Files transfer directly device-to-device — never via a server.
         </div>
       </div>
     </div>
   );
-}
-
-function Dot() {
-  return <span className="text-muted-foreground/40">·</span>;
 }

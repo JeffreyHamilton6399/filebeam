@@ -7,7 +7,7 @@ import { QrCode } from "./qr-code";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 
-export function CodeDisplay({
+export const CodeDisplay = React.memo(function CodeDisplay({
   code,
   waiting = false,
 }: {
@@ -24,7 +24,7 @@ export function CodeDisplay({
     }
   }, [code]);
 
-  const copy = async () => {
+  const copy = React.useCallback(async () => {
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
@@ -33,14 +33,14 @@ export function CodeDisplay({
     } catch {
       toast({ title: "Could not copy", description: "Copy the code manually." });
     }
-  };
+  }, [code, toast]);
 
   return (
     <div className="flex flex-col items-center gap-5">
       <div className="flex flex-col items-center gap-2">
         <div
           className={cn(
-            "font-mono text-5xl font-semibold tracking-[0.3em] text-emerald-500 sm:text-6xl",
+            "font-mono text-5xl font-semibold tracking-[0.25em] text-emerald-500 sm:text-6xl",
             waiting && "animate-pulse",
           )}
         >
@@ -71,4 +71,4 @@ export function CodeDisplay({
       </p>
     </div>
   );
-}
+});

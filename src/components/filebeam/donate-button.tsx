@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { Heart } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -12,14 +11,14 @@ export function DonateButton({ className }: { className?: string }) {
       href={DONATE_URL}
       target="_blank"
       rel="noopener noreferrer"
+      aria-label="Donate"
       className={cn(
-        "inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-xs font-medium",
-        "text-rose-600 hover:bg-rose-500/10 dark:text-rose-400 transition-colors",
+        "inline-flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-rose-500/10 hover:text-rose-500 sm:h-7 sm:gap-1.5 sm:px-3 sm:text-xs sm:font-medium sm:text-rose-600 sm:hover:bg-rose-500/10 dark:sm:text-rose-400",
         className,
       )}
     >
-      <Heart className="size-3.5" />
-      Donate
+      <Heart className="size-4 sm:size-3.5" />
+      <span className="hidden sm:inline">Donate</span>
     </a>
   );
 }
