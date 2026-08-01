@@ -431,17 +431,48 @@ export function useSender() {
       itemsRef.current = makeItems(files);
       const code = generateCode();
       codeRef.current = code;
+      // Show a loading state first — don't reveal the code until the signaling
+      // server is connected (Render's free tier sleeps; this waits for wake-up).
       setState({
-        phase: "waiting",
-        code,
-        files: itemsRef.current.map((it) => ({ ...it })),
+        phase: "connecting",
+        code: null,
+        files: [],
         stats: null,
         error: null,
       });
 
+      let revealed = false;
+      const tryJoin = async (attempt = 0): Promise<void> => {
+        const ok = await signaling.join(code, "sender");
+        if (revealed || cancelRef.current) return;
+        if (ok) {
+          revealed = true;
+          setState({
+            phase: "waiting",
+            code,
+            files: itemsRef.current.map((it) => ({ ...it })),
+            stats: null,
+            error: null,
+          });
+          return;
+        }
+        // Retry once after a short delay (handles transient connect races).
+        if (attempt < 1) {
+          setTimeout(() => tryJoin(attempt + 1), 800);
+          return;
+        }
+        setState((s) => ({
+          ...s,
+          phase: "error",
+          error: "Could not reach the signaling server. Try again.",
+        }));
+      };
+
       const signaling = new SignalingClient({
+        onConnect: () => {
+          void tryJoin();
+        },
         onPeerReady: () => {
-          // Receiver joined — start the WebRTC handshake (sender offers).
           startHandshake();
         },
         onPeerLeft: () => {
@@ -476,19 +507,16 @@ export function useSender() {
       signalingRef.current = signaling;
       signaling.connect();
 
-      // Wait for socket connect, then join.
-      const tryJoin = async () => {
-        const ok = await signaling.join(code, "sender");
-        if (!ok) {
+      // Safety net: if onConnect never fires (network issue), surface an error.
+      setTimeout(() => {
+        if (!revealed && !cancelRef.current && phaseRef.current === "connecting") {
           setState((s) => ({
             ...s,
             phase: "error",
-            error: "Could not join signaling room. Try again.",
+            error: "Could not reach the signaling server. Try again.",
           }));
         }
-      };
-      // Give the socket a tick to connect.
-      setTimeout(tryJoin, 300);
+      }, 20000);
     },
     [computeStats, reset, startHandshake, stopFlush],
   );

@@ -45,16 +45,19 @@ export function LegalDialog({
 function PrivacyBody() {
   return (
     <>
-      <Section title="Files never touch a server">
+      <Section title="Files go direct — device to device">
         FileBeam transfers files directly between your devices over WebRTC. The
-        signaling server only relays the 6-digit code and the WebRTC handshake
-        (SDP offer/answer + ICE candidates). It never receives, stores, or
-        inspects file data, file names, or file sizes.
+        actual file bytes, names, and sizes never touch any server — they travel
+        only over the encrypted peer-to-peer data channel.
       </Section>
-      <Section title="No accounts, no storage">
-        There are no accounts and no file storage on any server. Rooms are
-        ephemeral — they are destroyed as soon as the transfer completes or
-        either device disconnects.
+      <Section title="What the signaling server sees">
+        A small signaling server relays the 6-digit code and the WebRTC handshake
+        (connection info) so the two devices can find each other. It sees only
+        that matchmaking data — never file data, names, or sizes. Rooms are
+        ephemeral and destroyed when the transfer ends or a device disconnects.
+      </Section>
+      <Section title="No accounts, no file storage">
+        There are no accounts and no file storage on any server.
       </Section>
       <Section title="Encrypted in transit">
         Files are protected by WebRTC DTLS encryption, which is built into the

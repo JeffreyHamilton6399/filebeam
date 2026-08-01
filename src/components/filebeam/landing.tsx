@@ -49,7 +49,7 @@ export function Landing({
         </div>
         <div className="flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-3 py-1 text-xs text-emerald-600 dark:text-emerald-400">
           <ShieldCheck className="size-3.5" />
-          Files never touch a server
+          Files go direct — device to device
         </div>
       </div>
     </div>

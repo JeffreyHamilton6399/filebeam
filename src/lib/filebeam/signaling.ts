@@ -67,19 +67,53 @@ export class SignalingClient {
     );
   }
 
-  /** Join a room. Resolves true on success. */
+  /** Join a room. Resolves true on success. Waits for a solid connection first. */
   async join(code: string, role: Role): Promise<boolean> {
     this.code = code;
     this.role = role;
     if (!this.socket) return false;
+
+    // Wait until the socket is actually connected (defensive — onConnect
+    // should guarantee this, but there can be a brief window).
+    const connected = await this.waitForConnection(4000);
+    if (!connected) return false;
+
     return new Promise<boolean>((resolve) => {
       if (!this.socket) return resolve(false);
+      let settled = false;
+      const done = (v: boolean) => {
+        if (settled) return;
+        settled = true;
+        resolve(v);
+      };
       this.socket.emit(
         "join",
         { code, role },
-        (res: { ok: boolean; error?: string }) => resolve(res?.ok === true),
+        (res: { ok?: boolean; error?: string }) => {
+          done(res?.ok === true);
+        },
       );
-      setTimeout(() => resolve(false), 5000);
+      setTimeout(() => done(false), 5000);
+    });
+  }
+
+  /** Resolve true once the socket is connected, or false after `timeoutMs`. */
+  private waitForConnection(timeoutMs: number): Promise<boolean> {
+    return new Promise<boolean>((resolve) => {
+      if (this.socket?.connected) return resolve(true);
+      let settled = false;
+      const finish = (v: boolean) => {
+        if (settled) return;
+        settled = true;
+        this.socket?.off("connect", onConn);
+        this.socket?.off("disconnect", onDisc);
+        resolve(v);
+      };
+      const onConn = () => finish(true);
+      const onDisc = () => finish(false);
+      this.socket?.on("connect", onConn);
+      this.socket?.on("disconnect", onDisc);
+      setTimeout(() => finish(this.socket?.connected ?? false), timeoutMs);
     });
   }
 
