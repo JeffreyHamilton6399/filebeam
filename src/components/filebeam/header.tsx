@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { FeedbackButton } from "@/components/feedback-button";
 import { Logo } from "./logo";
 import { DonateButton } from "./donate-button";
 import { SettingsMenu } from "./settings-menu";
@@ -15,7 +16,8 @@ export function Header({ onHome }: { onHome?: () => void }) {
       >
         <Logo />
       </Button>
-      <div className="flex items-center gap-0.5">
+      <div className="flex items-center gap-1.5">
+        <FeedbackButton />
         <DonateButton />
         <SettingsMenu />
       </div>

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Header } from "@/components/filebeam/header";
-import { Footer } from "@/components/filebeam/footer";
+import { SiteFooter } from "@/components/site-footer";
 import { Landing } from "@/components/filebeam/landing";
 import { SendFlow } from "@/components/filebeam/send-flow";
 import { ReceiveFlow } from "@/components/filebeam/receive-flow";
@@ -53,7 +53,7 @@ export default function Home() {
           )}
         </div>
       </main>
-      <Footer />
+      <SiteFooter />
     </div>
   );
 }
