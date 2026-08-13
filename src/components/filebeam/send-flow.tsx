@@ -60,101 +60,103 @@ export function SendFlow() {
   // ---- Phase rendering ----
   if (state.phase === "select") {
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center gap-4 px-4 py-6">
-        <div
-          onDragOver={(e) => {
-            e.preventDefault();
-            setDragging(true);
-          }}
-          onDragLeave={() => setDragging(false)}
-          onDrop={onDrop}
-          onClick={() => inputRef.current?.click()}
-          className={cn(
-            "group mx-auto flex min-h-[300px] w-full max-w-md cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors",
-            dragging
-              ? "border-emerald-500 bg-emerald-500/5"
-              : "border-border hover:border-emerald-500/50 hover:bg-accent/50",
-          )}
-        >
-          <span className="flex size-12 items-center justify-center rounded-full border border-border bg-muted text-muted-foreground transition-colors group-hover:text-foreground">
-            <Upload className="size-6" />
-          </span>
-          <p className="text-base font-semibold tracking-tight">Drop files</p>
-          <p className="max-w-[34ch] text-sm text-muted-foreground">
-            Send device to device — encrypted, peer to peer, never stored.
-          </p>
-          <p className="text-xs text-muted-foreground/70">or click to browse</p>
-          <span className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
-            <ShieldCheck className="size-3.5 text-emerald-500" />
-            Encrypted · No sign-up · 100% free
-          </span>
-          <input
-            ref={inputRef}
-            type="file"
-            multiple
-            className="hidden"
-            onChange={(e) => {
-              addFiles(e.target.files);
-              e.target.value = "";
+      <div className="flex h-full w-full overflow-y-auto px-4 py-6">
+        <div className="m-auto flex w-full shrink-0 flex-col items-center gap-4">
+          <div
+            onDragOver={(e) => {
+              e.preventDefault();
+              setDragging(true);
             }}
-          />
-        </div>
-
-        {selected.length > 0 && (
-          <div className="flex w-full max-w-md flex-col gap-2">
-            <div className="flex items-center justify-between px-1 text-xs text-muted-foreground">
-              <span>
-                {selected.length} file{selected.length !== 1 ? "s" : ""}
-              </span>
-              <span className="tabular-nums">{formatBytes(totalSize)}</span>
-            </div>
-            <ul className="flex max-h-48 flex-col gap-1.5 overflow-y-auto pr-1">
-              {selected.map((f, i) => (
-                <li
-                  key={`${f.name}-${i}`}
-                  className="flex items-center gap-3 rounded-md border bg-card px-3 py-2"
-                >
-                  <FileTypeIcon name={f.name} type={f.type} />
-                  <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate text-sm font-medium">{f.name}</span>
-                    <span className="text-xs tabular-nums text-muted-foreground">
-                      {formatBytes(f.size)}
-                    </span>
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="size-7 text-muted-foreground"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      removeFile(i);
-                    }}
-                  >
-                    <X className="size-3.5" />
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {totalSize > ONE_GB && (
-          <div className="flex w-full max-w-md items-start gap-2 rounded-md border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs text-amber-600 dark:text-amber-400">
-            <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
-            <span>
-              Large transfer ({formatBytes(totalSize)}). Keep both devices
-              awake and on a stable connection.
+            onDragLeave={() => setDragging(false)}
+            onDrop={onDrop}
+            onClick={() => inputRef.current?.click()}
+            className={cn(
+              "group mx-auto flex min-h-[300px] w-full max-w-md cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors",
+              dragging
+                ? "border-emerald-500 bg-emerald-500/5"
+                : "border-border hover:border-emerald-500/50 hover:bg-accent/50",
+            )}
+          >
+            <span className="flex size-12 items-center justify-center rounded-full border border-border bg-muted text-muted-foreground transition-colors group-hover:text-foreground">
+              <Upload className="size-6" />
             </span>
+            <p className="text-base font-semibold tracking-tight">Drop files</p>
+            <p className="max-w-[34ch] text-sm text-muted-foreground">
+              Send device to device — encrypted, peer to peer, never stored.
+            </p>
+            <p className="text-xs text-muted-foreground/70">or click to browse</p>
+            <span className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+              <ShieldCheck className="size-3.5 text-emerald-500" />
+              Encrypted · No sign-up · 100% free
+            </span>
+            <input
+              ref={inputRef}
+              type="file"
+              multiple
+              className="hidden"
+              onChange={(e) => {
+                addFiles(e.target.files);
+                e.target.value = "";
+              }}
+            />
           </div>
-        )}
 
-        <Button
-          onClick={generate}
-          disabled={!selected.length}
-          className="h-11 w-full max-w-md bg-emerald-500 text-white shadow-xs hover:bg-emerald-600"
-        >
-          Generate code
-        </Button>
+          {selected.length > 0 && (
+            <div className="flex w-full max-w-md flex-col gap-2">
+              <div className="flex items-center justify-between px-1 text-xs text-muted-foreground">
+                <span>
+                  {selected.length} file{selected.length !== 1 ? "s" : ""}
+                </span>
+                <span className="tabular-nums">{formatBytes(totalSize)}</span>
+              </div>
+              <ul className="flex max-h-48 flex-col gap-1.5 overflow-y-auto pr-1">
+                {selected.map((f, i) => (
+                  <li
+                    key={`${f.name}-${i}`}
+                    className="flex items-center gap-3 rounded-md border bg-card px-3 py-2"
+                  >
+                    <FileTypeIcon name={f.name} type={f.type} />
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <span className="truncate text-sm font-medium">{f.name}</span>
+                      <span className="text-xs tabular-nums text-muted-foreground">
+                        {formatBytes(f.size)}
+                      </span>
+                    </div>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="size-7 text-muted-foreground"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        removeFile(i);
+                      }}
+                    >
+                      <X className="size-3.5" />
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {totalSize > ONE_GB && (
+            <div className="flex w-full max-w-md items-start gap-2 rounded-md border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs text-amber-600 dark:text-amber-400">
+              <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
+              <span>
+                Large transfer ({formatBytes(totalSize)}). Keep both devices
+                awake and on a stable connection.
+              </span>
+            </div>
+          )}
+
+          <Button
+            onClick={generate}
+            disabled={!selected.length}
+            className="h-11 w-full max-w-md bg-emerald-500 text-white shadow-xs hover:bg-emerald-600"
+          >
+            Generate code
+          </Button>
+        </div>
       </div>
     );
   }
