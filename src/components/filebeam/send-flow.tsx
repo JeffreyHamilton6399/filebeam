@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   AlertTriangle,
   Plus,
+  ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -69,17 +70,24 @@ export function SendFlow() {
           onDrop={onDrop}
           onClick={() => inputRef.current?.click()}
           className={cn(
-            "flex w-full max-w-md cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-6 py-10 text-center transition-colors",
+            "group mx-auto flex min-h-[300px] w-full max-w-md cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors",
             dragging
               ? "border-emerald-500 bg-emerald-500/5"
               : "border-border hover:border-emerald-500/50 hover:bg-accent/50",
           )}
         >
-          <Upload className="size-6 text-muted-foreground" />
-          <div className="text-sm font-medium">Drop files here</div>
-          <div className="text-xs text-muted-foreground">
-            or click to select
-          </div>
+          <span className="flex size-12 items-center justify-center rounded-full border border-border bg-muted text-muted-foreground transition-colors group-hover:text-foreground">
+            <Upload className="size-6" />
+          </span>
+          <p className="text-base font-semibold tracking-tight">Drop files</p>
+          <p className="max-w-[34ch] text-sm text-muted-foreground">
+            Send device to device — encrypted, peer to peer, never stored.
+          </p>
+          <p className="text-xs text-muted-foreground/70">or click to browse</p>
+          <span className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+            <ShieldCheck className="size-3.5 text-emerald-500" />
+            Encrypted · No sign-up · 100% free
+          </span>
           <input
             ref={inputRef}
             type="file"
