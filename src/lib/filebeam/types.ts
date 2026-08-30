@@ -1,5 +1,5 @@
 /**
- * FileBeam — shared types for the WebRTC transfer protocol.
+ * FileBeam - shared types for the WebRTC transfer protocol.
  *
  * The signaling server only ever sees the 6-digit code + WebRTC SDP/ICE.
  * Everything below (file metadata, chunks, control messages) travels ONLY
@@ -38,6 +38,7 @@ export type ControlMessage =
 /** High-level phase of the sender state machine. */
 export type SenderPhase =
   | "select" // choosing files
+  | "connecting" // waiting for the signaling server to wake
   | "waiting" // code generated, waiting for receiver
   | "connected" // receiver connected, awaiting accept (brief)
   | "transferring"

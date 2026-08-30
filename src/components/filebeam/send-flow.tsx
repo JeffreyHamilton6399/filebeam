@@ -73,8 +73,8 @@ export function SendFlow() {
             className={cn(
               "group mx-auto flex min-h-[300px] w-full max-w-md cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors",
               dragging
-                ? "border-emerald-500 bg-emerald-500/5"
-                : "border-border hover:border-emerald-500/50 hover:bg-accent/50",
+                ? "border-violet-500 bg-violet-500/5"
+                : "border-border hover:border-violet-500/50 hover:bg-accent/50",
             )}
           >
             <span className="flex size-12 items-center justify-center rounded-full border border-border bg-muted text-muted-foreground transition-colors group-hover:text-foreground">
@@ -82,12 +82,12 @@ export function SendFlow() {
             </span>
             <p className="text-base font-semibold tracking-tight">Drop files</p>
             <p className="max-w-[34ch] text-sm text-muted-foreground">
-              Send device to device — encrypted, peer to peer, never stored.
+              Send device to device, encrypted, peer to peer, never stored.
             </p>
             <p className="text-xs text-muted-foreground/70">or click to browse</p>
             <span className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
-              <ShieldCheck className="size-3.5 text-emerald-500" />
-              Encrypted · No sign-up · 100% free
+              <ShieldCheck className="size-3.5 text-violet-500" />
+              Encrypted end to end. No account.
             </span>
             <input
               ref={inputRef}
@@ -152,7 +152,7 @@ export function SendFlow() {
           <Button
             onClick={generate}
             disabled={!selected.length}
-            className="h-11 w-full max-w-md bg-emerald-500 text-white shadow-xs hover:bg-emerald-600"
+            className="h-11 w-full max-w-md bg-violet-500 text-white shadow-xs hover:bg-violet-600"
           >
             Generate code
           </Button>
@@ -165,7 +165,7 @@ export function SendFlow() {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-6 px-4 py-6">
         <div className="flex flex-col items-center gap-2">
-          <Loader2 className="size-5 animate-spin text-emerald-500" />
+          <Loader2 className="size-5 animate-spin text-violet-500" />
           <h2 className="text-lg font-medium">Waiting for receiver</h2>
           <p className="text-sm text-muted-foreground">
             Enter this code on another device.
@@ -182,7 +182,7 @@ export function SendFlow() {
   if (state.phase === "connected") {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-4 px-4 py-6">
-        <Loader2 className="size-6 animate-spin text-emerald-500" />
+        <Loader2 className="size-6 animate-spin text-violet-500" />
         <div className="text-center">
           <h2 className="text-lg font-medium">Receiver connected</h2>
           <p className="text-sm text-muted-foreground">
@@ -218,7 +218,7 @@ export function SendFlow() {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-4 px-4 py-6">
         <div className="flex flex-col items-center gap-2">
-          <CheckCircle2 className="size-12 text-emerald-500" />
+          <CheckCircle2 className="size-12 text-violet-500" />
           <h2 className="text-lg font-medium">Transfer complete</h2>
           <p className="text-sm text-muted-foreground">
             {state.files.length} file{state.files.length !== 1 ? "s" : ""} sent

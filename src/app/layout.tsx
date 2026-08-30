@@ -1,47 +1,40 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/filebeam/theme-provider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const sans = Space_Grotesk({
+  variable: "--font-app-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const mono = Space_Mono({
+  variable: "--font-app-mono",
+  weight: ["400", "700"],
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "FileBeam — Beam files between devices",
+  title: "FileBeam: send a file straight to another device",
   description:
-    "Transfer files directly between any two devices, peer-to-peer. No uploads, no sign-up, no size limits. Your files never touch a server.",
-  keywords: [
-    "FileBeam",
-    "file transfer",
-    "peer-to-peer",
-    "WebRTC",
-    "send files",
-    "P2P",
-  ],
+    "Opens a direct connection between two browsers and moves the file across it. No size cap, no account, and the file never sits on a server.",
   authors: [{ name: "Jeffrey Hamilton" }],
   icons: {
     icon: "/beam.svg",
     apple: "/beam.svg",
   },
   openGraph: {
-    title: "FileBeam — Beam files between devices",
+    title: "FileBeam",
     description:
-      "Transfer files directly between any two devices, peer-to-peer. No uploads, no sign-up, no size limits.",
+      "Send a file straight from one device to another. It never touches a server.",
     type: "website",
   },
   twitter: {
     card: "summary",
     title: "FileBeam",
     description:
-      "Beam files between devices, peer-to-peer. Your files never touch a server.",
+      "Send a file straight from one device to another.",
   },
 };
 
@@ -49,7 +42,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
-  themeColor: "#10b981",
+  themeColor: "#8b5cf6",
 };
 
 export default function RootLayout({
@@ -60,7 +53,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+        className={`${sans.variable} ${mono.variable} antialiased bg-background text-foreground`}
       >
         <ThemeProvider
           attribute="class"

@@ -107,7 +107,7 @@ export function QrScanner({
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
             <div
               className={cn(
-                "h-56 w-56 rounded-xl border-2 border-emerald-400/80 shadow-[0_0_0_9999px_rgba(0,0,0,0.45)]",
+                "h-56 w-56 rounded-xl border-2 border-violet-400/80 shadow-[0_0_0_9999px_rgba(0,0,0,0.45)]",
               )}
             />
           </div>

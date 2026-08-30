@@ -40,7 +40,7 @@ export const CodeDisplay = React.memo(function CodeDisplay({
       <div className="flex flex-col items-center gap-2">
         <div
           className={cn(
-            "font-mono text-5xl font-semibold tracking-[0.25em] text-emerald-500 sm:text-6xl",
+            "font-mono text-5xl font-semibold tracking-[0.25em] text-violet-500 sm:text-6xl",
             waiting && "animate-pulse",
           )}
         >
@@ -54,7 +54,7 @@ export const CodeDisplay = React.memo(function CodeDisplay({
         >
           {copied ? (
             <>
-              <Check className="size-3.5 text-emerald-500" /> Copied
+              <Check className="size-3.5 text-violet-500" /> Copied
             </>
           ) : (
             <>

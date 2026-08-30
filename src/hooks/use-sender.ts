@@ -261,7 +261,7 @@ export function useSender() {
       const items = itemsRef.current;
       const files = filesRef.current;
 
-      // 1) Send file metadata (names/sizes) over the data channel — never via signaling.
+      // 1) Send file metadata (names/sizes) over the data channel - never via signaling.
       dc.send(
         JSON.stringify({
           type: "meta",
@@ -301,7 +301,7 @@ export function useSender() {
         if (decision === "decline") {
           patch({ phase: "error", error: "Receiver declined the transfer." });
         } else {
-          // cancelled / closed — handled elsewhere; ensure we stop.
+          // cancelled / closed - handled elsewhere; ensure we stop.
         }
         return;
       }
@@ -431,7 +431,7 @@ export function useSender() {
       itemsRef.current = makeItems(files);
       const code = generateCode();
       codeRef.current = code;
-      // Show a loading state first — don't reveal the code until the signaling
+      // Show a loading state first - don't reveal the code until the signaling
       // server is connected (Render's free tier sleeps; this waits for wake-up).
       setState({
         phase: "connecting",

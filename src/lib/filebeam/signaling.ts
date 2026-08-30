@@ -1,5 +1,5 @@
 /**
- * FileBeam — signaling client (socket.io).
+ * FileBeam - signaling client (socket.io).
  *
  * Same protocol in every environment:
  *   join(code, role) -> peer-ready / peer-left / signal(data)
@@ -73,7 +73,7 @@ export class SignalingClient {
     this.role = role;
     if (!this.socket) return false;
 
-    // Wait until the socket is actually connected (defensive — onConnect
+    // Wait until the socket is actually connected (defensive - onConnect
     // should guarantee this, but there can be a brief window).
     const connected = await this.waitForConnection(4000);
     if (!connected) return false;

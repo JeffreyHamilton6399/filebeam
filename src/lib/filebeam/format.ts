@@ -42,7 +42,7 @@ export function generateCode(): string {
   return n.toString().padStart(6, "0");
 }
 
-/** Chunk size for the data channel — 16 KiB is the WebRTC sweet spot. */
+/** Chunk size for the data channel - 16 KiB is the WebRTC sweet spot. */
 export const CHUNK_SIZE = 16 * 1024;
 
 /** Threshold (bytes) above which the sender pauses to let the channel drain. */

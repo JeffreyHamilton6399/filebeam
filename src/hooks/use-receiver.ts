@@ -183,7 +183,7 @@ export function useReceiver() {
       }
       receivedRef.current.push({ meta: sink.meta, savedToDisk: true });
     } else if (sink.chunks) {
-      const blob = new Blob(sink.chunks, { type: sink.meta.type });
+      const blob = new Blob(sink.chunks as BlobPart[], { type: sink.meta.type });
       const url = URL.createObjectURL(blob);
       receivedRef.current.push({ meta: sink.meta, url, savedToDisk: false });
       // Auto-download as a fallback (works in most browsers after user gesture).
@@ -390,7 +390,7 @@ export function useReceiver() {
     // (handled in onSignal below)
   }, [computeStats, handleMessage, stopFlush]);
 
-  /** User entered a code — connect signaling and join the room as receiver. */
+  /** User entered a code - connect signaling and join the room as receiver. */
   const enterCode = React.useCallback(
     async (code: string) => {
       const clean = code.trim();
@@ -476,7 +476,7 @@ export function useReceiver() {
           mode: "readwrite",
         });
       } catch {
-        // User cancelled or denied — fall back to in-memory Blob downloads.
+        // User cancelled or denied - fall back to in-memory Blob downloads.
         dirHandleRef.current = null;
       }
     }

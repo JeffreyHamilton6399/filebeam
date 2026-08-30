@@ -17,7 +17,7 @@ export function Landing({
           Beam files between devices
         </h1>
         <p className="max-w-sm text-sm text-muted-foreground">
-          Open on both devices, enter a 6-digit code — files go directly,
+          Open on both devices, enter a 6-digit code, files go directly,
           device to device.
         </p>
       </div>
@@ -25,14 +25,14 @@ export function Landing({
       <div className="grid w-full max-w-md grid-cols-2 gap-3">
         <Button
           onClick={onSend}
-          className="h-24 flex-col gap-2 bg-emerald-500 text-white shadow-xs hover:bg-emerald-600"
+          className="h-24 flex-col gap-2 bg-violet-500 text-white shadow-xs hover:bg-violet-600"
         >
           <Upload className="size-5" />
           <span className="text-base font-medium">Send</span>
         </Button>
         <Button
           onClick={onReceive}
-          className="h-24 flex-col gap-2 border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 shadow-xs hover:bg-emerald-500/15 dark:text-emerald-400"
+          className="h-24 flex-col gap-2 border border-violet-500/20 bg-violet-500/10 text-violet-600 shadow-xs hover:bg-violet-500/15 dark:text-violet-400"
         >
           <Download className="size-5" />
           <span className="text-base font-medium">Receive</span>
@@ -41,15 +41,15 @@ export function Landing({
 
       <div className="flex flex-col items-center gap-2.5">
         <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-          <span>No uploads</span>
+          <span>Any file type</span>
           <span className="text-muted-foreground/40">·</span>
-          <span>No sign-up</span>
+          <span>Any size</span>
           <span className="text-muted-foreground/40">·</span>
-          <span>No size limit</span>
+          <span>Nothing to sign up for</span>
         </div>
-        <div className="flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-3 py-1 text-xs text-emerald-600 dark:text-emerald-400">
+        <div className="flex items-center gap-1.5 rounded-full border border-violet-500/20 bg-violet-500/5 px-3 py-1 text-xs text-violet-600 dark:text-violet-400">
           <ShieldCheck className="size-3.5" />
-          Files go direct — device to device
+          Files go direct, device to device
         </div>
       </div>
     </div>

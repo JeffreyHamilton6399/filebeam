@@ -13,9 +13,8 @@ export function DonateButton({ className }: { className?: string }) {
       rel="noopener noreferrer"
       aria-label="Donate"
       className={cn(
-        "inline-flex h-7 items-center gap-1.5 rounded-full border border-rose-200 bg-background px-3 text-xs font-medium text-rose-600 shadow-xs transition-colors",
-        "hover:bg-rose-50 hover:text-rose-700",
-        "dark:border-rose-500/30 dark:bg-input/30 dark:text-rose-400 dark:hover:bg-rose-950/40 dark:hover:text-rose-300",
+        "inline-flex h-7 items-center gap-1.5 px-2 text-xs font-normal text-muted-foreground transition-colors",
+        "hover:text-foreground",
         className,
       )}
     >

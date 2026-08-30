@@ -1,5 +1,5 @@
 /**
- * FileBeam — in-process signaling server (used in dev via instrumentation.ts).
+ * FileBeam - in-process signaling server (used in dev via instrumentation.ts).
  *
  * Same protocol and privacy contract as mini-services/signaling/server.mjs:
  * relays ONLY the 6-digit code + WebRTC SDP/ICE between two peers. Never sees
