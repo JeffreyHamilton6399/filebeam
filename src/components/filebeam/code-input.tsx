@@ -73,7 +73,7 @@ export function CodeInput({
           type="button"
           onClick={() => submit(value)}
           disabled={disabled || value.length !== 6}
-          className="h-11 w-full bg-violet-500 text-white shadow-xs hover:bg-violet-600 sm:w-44"
+          className="h-11 w-full bg-foreground text-background shadow-xs hover:bg-foreground/90 sm:w-44"
         >
           Enter code
         </Button>

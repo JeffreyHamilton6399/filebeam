@@ -1,17 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Space_Mono } from "next/font/google";
+import { Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/filebeam/theme-provider";
 
-const sans = Space_Grotesk({
+const sans = Inter_Tight({
   variable: "--font-app-sans",
   subsets: ["latin"],
 });
 
-const mono = Space_Mono({
+const mono = JetBrains_Mono({
   variable: "--font-app-mono",
-  weight: ["400", "700"],
   subsets: ["latin"],
 });
 

@@ -15,11 +15,11 @@ const StatusIcon = React.memo(function StatusIcon({
   className?: string;
 }) {
   if (status === "done")
-    return <Check className={cn(className, "text-violet-500")} />;
+    return <Check className={cn(className, "text-foreground")} />;
   if (status === "error")
     return <AlertCircle className={cn(className, "text-rose-500")} />;
   if (status === "in-progress")
-    return <Loader2 className={cn(className, "animate-spin text-violet-500")} />;
+    return <Loader2 className={cn(className, "animate-spin text-foreground")} />;
   return null;
 });
 
@@ -53,7 +53,7 @@ const FileRow = React.memo(function FileRow({
               <div
                 className={cn(
                   "h-full rounded-full transition-[width] duration-150",
-                  item.status === "error" ? "bg-rose-500" : "bg-violet-500",
+                  item.status === "error" ? "bg-rose-500" : "bg-foreground",
                 )}
                 style={{ width: `${pct}%` }}
               />

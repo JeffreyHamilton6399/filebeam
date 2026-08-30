@@ -25,14 +25,14 @@ export function Landing({
       <div className="grid w-full max-w-md grid-cols-2 gap-3">
         <Button
           onClick={onSend}
-          className="h-24 flex-col gap-2 bg-violet-500 text-white shadow-xs hover:bg-violet-600"
+          className="h-24 flex-col gap-2 bg-foreground text-background shadow-xs hover:bg-foreground/90"
         >
           <Upload className="size-5" />
           <span className="text-base font-medium">Send</span>
         </Button>
         <Button
           onClick={onReceive}
-          className="h-24 flex-col gap-2 border border-violet-500/20 bg-violet-500/10 text-violet-600 shadow-xs hover:bg-violet-500/15 dark:text-violet-400"
+          className="h-24 flex-col gap-2 border border-border bg-muted text-foreground shadow-xs hover:bg-muted"
         >
           <Download className="size-5" />
           <span className="text-base font-medium">Receive</span>
@@ -47,7 +47,7 @@ export function Landing({
           <span className="text-muted-foreground/40">·</span>
           <span>Nothing to sign up for</span>
         </div>
-        <div className="flex items-center gap-1.5 rounded-full border border-violet-500/20 bg-violet-500/5 px-3 py-1 text-xs text-violet-600 dark:text-violet-400">
+        <div className="flex items-center gap-1.5 rounded-full border border-border bg-muted px-3 py-1 text-xs text-foreground">
           <ShieldCheck className="size-3.5" />
           Files go direct, device to device
         </div>

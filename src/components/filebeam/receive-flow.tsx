@@ -69,7 +69,7 @@ export function ReceiveFlow({ initialCode }: { initialCode?: string }) {
   if (state.phase === "connecting") {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-4 px-4 py-6">
-        <Loader2 className="size-6 animate-spin text-violet-500" />
+        <Loader2 className="size-6 animate-spin text-foreground" />
         <div className="text-center">
           <h2 className="text-lg font-medium">Connecting…</h2>
           <p className="text-sm text-muted-foreground">
@@ -102,7 +102,7 @@ export function ReceiveFlow({ initialCode }: { initialCode?: string }) {
           <div className="flex flex-col gap-2 sm:flex-row">
             <Button
               onClick={accept}
-              className="h-11 flex-1 bg-violet-500 text-white shadow-xs hover:bg-violet-600"
+              className="h-11 flex-1 bg-foreground text-background shadow-xs hover:bg-foreground/90"
             >
               Accept
             </Button>
@@ -141,7 +141,7 @@ export function ReceiveFlow({ initialCode }: { initialCode?: string }) {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-4 px-4 py-6">
         <div className="flex flex-col items-center gap-2">
-          <CheckCircle2 className="size-12 text-violet-500" />
+          <CheckCircle2 className="size-12 text-foreground" />
           <h2 className="text-lg font-medium">All files received</h2>
           <p className="text-sm text-muted-foreground">
             {received.length} file{received.length !== 1 ? "s" : ""} saved

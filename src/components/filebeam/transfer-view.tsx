@@ -20,10 +20,10 @@ export const TransferView = React.memo(function TransferView({
   const pct = stats ? Math.round(stats.fraction * 100) : 0;
   return (
     <div className={cn("flex w-full flex-col gap-4", className)}>
-      <div className="flex items-center gap-2 text-sm font-medium text-violet-600 dark:text-violet-400">
+      <div className="flex items-center gap-2 text-sm font-medium text-foreground">
         <span className="relative flex size-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-400 opacity-75" />
-          <span className="relative inline-flex size-2 rounded-full bg-violet-500" />
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-foreground opacity-75" />
+          <span className="relative inline-flex size-2 rounded-full bg-foreground" />
         </span>
         {connectedLabel}
       </div>
@@ -31,7 +31,7 @@ export const TransferView = React.memo(function TransferView({
       <div className="space-y-2">
         <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
           <div
-            className="h-full rounded-full bg-violet-500 transition-[width] duration-150 will-change-[width]"
+            className="h-full rounded-full bg-foreground transition-[width] duration-150 will-change-[width]"
             style={{ width: `${pct}%` }}
           />
         </div>
